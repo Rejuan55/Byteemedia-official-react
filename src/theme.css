@@ -99,6 +99,87 @@ footer {
   overflow-y: visible !important;
 }
 
+/* Compact vertical rhythm (~192px / 2in tighter between adjacent sections) */
+.hero {
+  min-height: clamp(600px, 86vh, 800px) !important;
+  padding: 84px 40px 24px !important;
+}
+
+.vsl-full-panel {
+  padding: 40px 40px 16px !important;
+}
+
+.ai-process,
+.services,
+.fp-section,
+.thumbs-section,
+.diff-section,
+.pricing-section,
+.wa-section,
+.testis,
+.cs-section,
+.faq {
+  padding: 44px 0 !important;
+}
+
+.stats-section {
+  padding: 40px 0 !important;
+}
+
+.ctasec2 {
+  padding: 28px 0 64px !important;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 76px 20px 20px !important;
+  }
+  .vsl-full-panel {
+    padding: 32px 20px 12px !important;
+  }
+  .ai-process,
+  .services,
+  .fp-section,
+  .thumbs-section,
+  .diff-section,
+  .pricing-section,
+  .wa-section,
+  .testis,
+  .cs-section,
+  .stats-section,
+  .faq {
+    padding: 34px 0 !important;
+  }
+  .ctasec2 {
+    padding: 24px 0 48px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 72px 16px 16px !important;
+  }
+  .vsl-full-panel {
+    padding: 24px 12px 8px !important;
+  }
+  .ai-process,
+  .services,
+  .fp-section,
+  .thumbs-section,
+  .diff-section,
+  .pricing-section,
+  .wa-section,
+  .testis,
+  .cs-section,
+  .stats-section,
+  .faq {
+    padding: 28px 0 !important;
+  }
+  .ctasec2 {
+    padding: 20px 0 40px !important;
+  }
+}
+
 .vsl-full-panel > .sw,
 .services > .sw,
 .fp-section > .sw,
@@ -395,6 +476,141 @@ footer {
   box-shadow:
     0 24px 52px -30px rgba(0, 0, 0, 0.8),
     inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Comparison Cards Interactive Hover (Reddish & Bluish Spotlight + Lift) */
+.diff-card {
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    box-shadow 0.32s ease !important;
+}
+
+.diff-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.diff-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+.diff-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.3s ease, left 0.32s ease, right 0.32s ease;
+}
+
+.diff-con::before {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 20%),
+    rgba(255, 84, 96, 0.17),
+    rgba(255, 68, 84, 0.05) 45%,
+    transparent 72%
+  );
+}
+
+.diff-con::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 110, 118, 0.75), transparent);
+}
+
+.diff-pro::before {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 20%),
+    rgba(74, 142, 255, 0.24),
+    rgba(110, 167, 255, 0.07) 45%,
+    transparent 72%
+  );
+}
+
+.diff-pro::after {
+  background: linear-gradient(90deg, transparent, rgba(135, 184, 255, 0.9), transparent);
+}
+
+.diff-card:hover {
+  transform: translateY(-6px);
+}
+
+.diff-card:hover::before {
+  opacity: 1;
+}
+
+.diff-card:hover::after {
+  opacity: 1;
+  left: 8%;
+  right: 8%;
+}
+
+.diff-con:hover {
+  border-color: rgba(255, 98, 108, 0.48) !important;
+  box-shadow:
+    0 34px 72px -30px rgba(0, 0, 0, 0.9),
+    0 0 56px -14px rgba(255, 78, 92, 0.34),
+    inset 0 1px 0 rgba(255, 150, 156, 0.24) !important;
+}
+
+.diff-pro:hover {
+  border-color: rgba(110, 167, 255, 0.65) !important;
+  box-shadow:
+    0 38px 80px -28px rgba(0, 0, 0, 0.92),
+    0 0 68px -12px rgba(74, 142, 255, 0.48),
+    inset 0 1px 0 rgba(207, 224, 255, 0.3) !important;
+}
+
+.diff-underline {
+  transition: width 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease;
+}
+
+.diff-con:hover .diff-underline-con {
+  width: 72px;
+  background: linear-gradient(90deg, #ff6b78, rgba(255, 107, 120, 0.15));
+  box-shadow: 0 0 14px rgba(255, 92, 104, 0.55);
+}
+
+.diff-pro:hover .diff-underline-pro {
+  width: 72px;
+  box-shadow: 0 0 16px rgba(74, 142, 255, 0.75);
+}
+
+.diff-icon {
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.diff-con:hover .diff-icon-con {
+  background: rgba(255, 80, 92, 0.2);
+  border-color: rgba(255, 112, 122, 0.52);
+  box-shadow: 0 0 14px rgba(255, 80, 92, 0.28);
+}
+
+.diff-pro:hover .diff-icon-pro {
+  background: rgba(74, 142, 255, 0.42);
+  border-color: rgba(135, 184, 255, 0.85);
+  box-shadow: 0 0 16px rgba(74, 142, 255, 0.45);
+}
+
+.diff-item:hover .diff-icon {
+  transform: scale(1.1);
+}
+
+.diff-con:hover .diff-item p {
+  color: #e4d8dc !important;
+}
+
+.diff-pro:hover .diff-item p {
+  color: var(--ink) !important;
 }
 
 .diff-item p,
@@ -773,7 +989,6 @@ footer {
    ============================================================================ */
 .testis {
   position: relative;
-  padding: 132px 0;
 }
 
 .testis::before {
@@ -1582,9 +1797,6 @@ footer {
 }
 
 @media (max-width: 600px) {
-  .testis {
-    padding: 76px 0;
-  }
   .testi-sel-card {
     padding: 16px;
   }

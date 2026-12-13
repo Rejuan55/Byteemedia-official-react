@@ -32,6 +32,12 @@ export default function WhyUs() {
   const [headerRef, headerIn] = useReveal();
   const [gridRef, gridIn] = useReveal();
 
+  const handleCardMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
+
   return (
     <section className="diff-section" id="difference">
       <div className="sw">
@@ -46,7 +52,7 @@ export default function WhyUs() {
         </div>
 
         <div ref={gridRef} className={`diff-grid rv${gridIn ? ' in' : ''}`}>
-          <div className="diff-card diff-con">
+          <div className="diff-card diff-con" onMouseMove={handleCardMove}>
             <h3>Freelancers</h3>
             <div className="diff-underline diff-underline-con"></div>
             <div className="diff-list">
@@ -59,7 +65,7 @@ export default function WhyUs() {
             </div>
           </div>
 
-          <div className="diff-card diff-pro">
+          <div className="diff-card diff-pro" onMouseMove={handleCardMove}>
             <h3>Bytee Media</h3>
             <div className="diff-underline diff-underline-pro"></div>
             <div className="diff-list">
