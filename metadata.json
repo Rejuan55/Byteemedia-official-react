@@ -1,0 +1,6 @@
+{
+  "name": "Bytee Media",
+  "description": "B2B video production and done-for-you content systems agency.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
